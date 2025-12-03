@@ -322,6 +322,7 @@
       const subject = `New Booking • ${data.Name} • ${data.Service}`;
       const body = Object.entries(data).map(([k,v]) => `${k}: ${v}`).join('\n\n');
 
+      const mailtoLink = `mailto:${YOUR_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       // CHANGE THIS TO YOUR REAL EMAIL
       const yourEmail = "reflexologybykatrina@outlook.com";
       location.href = `mailto:${yourEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -332,4 +333,5 @@
     });
   </script>
 </body>
+
 </html>
