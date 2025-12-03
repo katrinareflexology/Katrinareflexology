@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katrina • In-Home Massage & Reflexology</title>
+  <style>
+    :root {
+      --gold: #d4af37;
+      --dark-gold: #b8972e;
+      --black: #0f0f0f;
+      --light-gray: #1c1c1c;
+    }
+    body {
+      margin: 0;
+      font-family: 'Cinzel', 'Georgia', serif;
+      background: var(--black);
+      color: #eee;
+      line-height: 1.8;
+    }
+    header {
+      background: linear-gradient(rgba(0,0,0,0.93), rgba(0,0,0,0.98)),
+                  url('https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1600') center/cover no-repeat;
+      text-align: center;
+      padding: 8rem 1rem;
+      border-bottom: 5px solid var(--gold);
+    }
+    header h1 {
+      font-size: 5.5rem;
+      margin: 0;
+      color: var(--gold);
+      letter-spacing: 10px;
+      text-transform: uppercase;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.9);
+    }
+    header p {
+      font-size: 1.5rem;
+      max-width: 900px;
+      margin: 1.8rem auto;
+      color: #ddd;
+    }
+    section { max-width: 1400px; margin: 5rem auto; padding: 0 1.5rem; }
+    h2 {
+      text-align: center;
+      font-size: 3.4rem;
+      color: var(--gold);
+      margin-bottom: 4.5rem;
+      position: relative;
+    }
+    h2::after {
+      content: '';
+      width: 140px;
+      height: 4px;
+      background: var(--gold);
+      display: block;
+      margin: 1.2rem auto;
+      border-radius: 2px;
+    }
+    .service-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 3rem;
+    }
+    .service-card {
+      background: var(--light-gray);
+      border: 2px solid transparent;
+      border-image: linear-gradient(45deg, var(--gold), var(--dark-gold)) 1;
+      border-radius: 18px;
+      overflow: hidden;
+      transition: all 0.5s ease;
+      position: relative;
+    }
+    .service-card:hover {
+      transform: translateY(-18px);
+      box-shadow: 0 30px 60px rgba(212,175,55,0.25);
+      border-image: linear-gradient(45deg, #fff, var(--gold)) 1;
+    }
+    .service-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      filter: brightness(0.88);
+      transition: 0.5s;
+    }
+    .service-card:hover img {
+      filter: brightness(1.05) saturate(1.15);
+    }
+    .service-card h3 {
+      color: var(--gold);
+      font-size: 1.85rem;
+      margin: 2rem 1.5rem 1rem;
+      text-align: center;
+      font-weight: 700;
+    }
+    .service-card p {
+      margin: 0 2rem 1.5rem;
+      color: #ccc;
+      text-align: center;
+      font-size: 1.08rem;
+    }
+    .price {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--gold);
+      margin: 1.5rem 0;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+    }
+    .popular {
+      position: absolute;
+      top: 16px;
+      right: -42px;
+      background: var(--gold);
+      color: black;
+      padding: 10px 55px;
+      font-weight: bold;
+      transform: rotate(45deg);
+      font-size: 0.95rem;
+      letter-spacing: 1.5px;
+    }
+
+    #book-session { background: #000; padding: 7rem 1rem; border-top: 4px solid var(--gold); }
+    form { max-width: 780px; margin: 0 auto; display: grid; gap: 2rem; }
+    label { color: var(--gold); font-weight: bold; font-size: 1.25rem; }
+    input, select, textarea {
+      padding: 1.2rem;
+      border-radius: 12px;
+      border: 1px solid var(--dark-gold);
+      background: #1a1a1a;
+      color: white;
+      font-size: 1.1rem;
+    }
+    button {
+      background: linear-gradient(135deg, var(--gold), #e0c050);
+      color: black;
+      padding: 1.6rem;
+      font-size: 1.6rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.4s;
+      box-shadow: 0 12px 35px rgba(212,175,55,0.35);
+    }
+    button:hover {
+      background: linear-gradient(135deg, #e0c050, var(--gold));
+      transform: translateY(-5px);
+      box-shadow: 0 18px 50px rgba(212,175,55,0.45);
+    }
+    #deposit-amount {
+      text-align: center;
+      font-size: 2.4rem;
+      color: var(--gold);
+      font-weight: bold;
+    }
+    #mobile-service { padding: 6rem 1rem; background: var(--light-gray); }
+    footer { background: #000; color: #999; text-align: center; padding: 6rem 1rem; border-top: 3px solid var(--dark-gold); }
+    .contact-details a { color: var(--gold); text-decoration: none; font-weight: bold; }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header>
+    <h1>Katrina</h1>
+    <p>Licensed Massage Therapist • In-Home Wellness Sessions Nationwide</p>
+    <p>Professional therapeutic massage & reflexology in the comfort and privacy of your home.</p>
+  </header>
+
+  <section>
+    <h2>Therapeutic Massage Services</h2>
+    <div class="service-list">
+
+      <div class="service-card">
+        <img src="https://www.spa56nyc.com/wp-content/uploads/2023/04/Blog-04.jpg" alt="Swedish Massage">
+        <h3>Swedish Relaxation Massage</h3>
+        <p>Gentle, flowing strokes to promote deep relaxation, improve circulation, and melt away stress.</p>
+        <p class="price">$150 • 60 min</p>
+      </div>
+
+      <div class="service-card">
+        <img src="https://s3.amazonaws.com/salonclouds-uploads/blog/blog_16638875331886376905.png" alt="Deep Tissue">
+        <h3>Deep Tissue Therapy</h3>
+        <p>Targeted pressure to release chronic muscle tension, knots, and improve mobility.</p>
+        <p class="price">$170 • 60 min</p>
+        <div class="popular">MOST REQUESTED</div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://img.freepik.com/premium-photo/naked-woman-with-hot-lava-stones-along-her-spine-lying-massage-table-relaxing-ayurvedic-hot-stone-body-treatment_328764-3581.jpg" alt="Hot Stone">
+        <h3>Hot Stone Massage</h3>
+        <p>Warm basalt stones combined with soothing strokes for profound muscle relaxation.</p>
+        <p class="price">$180 • 75 min</p>
+      </div>
+
+      <div class="service-card">
+        <img src="https://www.boobieblog.com/img4/LaurenPhilipsBustyRedheadGetsPoundedByStepsonDuringMassageSessionNuruMassage2.jpg">" alt="Aromatherapy">
+        <h3>Nuru Massage</h3>
+       Sensual full-body massage  which uses slippery, water-soluble gel to facilitate extensive skin-to-skin contact between the giver and receiver.</p>
+        <p class="price">$165 • 60 min</p>
+      </div>
+
+      <div class="service-card">
+        <img src="https://massage.physio.co.uk/images/services/sports-massage/sports-massage-01.jpg" alt="Sports Massage">
+        <h3>Sports Recovery Massage</h3>
+        <p>Helps athletes prevent injury, enhance performance, and speed post-workout recovery.</p>
+        <p class="price">$170 • 60 min</p>
+      </div>
+
+      <div class="service-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPPCAhz7vF70DaF0T5jU9i238oY2wpiIModw&s" alt="Prenatal">
+        <h3>Prenatal Massage</h3>
+        <p>Safe, nurturing support for expectant mothers to relieve discomfort and promote calm.</p>
+        <p class="price">$160 • 60 min</p>
+      </div>
+
+      <div class="service-card">
+        <img src="https://goop-img.com/cdn-cgi/image/format=auto,onerror=redirect,metadata=copyright/wp-content/uploads/2024/07/what-actually-works-for-lymphatic-drainage_Stocksy_txpf0c4d241hyy300_Medium_5322845.jpg" alt="Lymphatic Drainage" alt="Lymphatic Drainage">
+        <h3>Lymphatic Drainage</h3>
+        <p>Gentle rhythmic movements to detoxify, reduce swelling, and boost immunity.</p>
+        <p class="price">$160 • 60 min</p>
+      </div>
+
+
+      <div class="service-card">
+        <img src="https://media.post.rvohealth.io/wp-content/uploads/sites/2/2024/07/Thai_Massage_Leg-1296x728-Header.jpg" alt="Thai">
+        <h3>Thai Yoga Massage</h3>
+        <p>Fully clothed assisted stretching and acupressure on a floor mat for energy flow.</p>
+        <p class="price">$175 • 75 min</p>
+      </div>
+
+      <div class="service-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUMh6p1df9XJ5QJ6uT4vmYVkurzubGIi8dluD4OtiRA00cMaoxfKrICxi8IBB6W7xwk-w&usqp=CAU" alt="Reflexology">
+        <h3>Foot & Hand Reflexology</h3>
+        <p>Ancient healing art targeting reflex points to balance the entire body.</p>
+        <p class="price">$130 • 60 min</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="book-session">
+    <h2>Book Your Private Session</h2>
+    <form id="bookingForm">
+      <label>Full Name</label>
+      <input type="text" id="name" required />
+      <label>Email</label>
+      <input type="email" id="email" required />
+      <label>Phone</label>
+      <input type="tel" id="phone" required />
+      <label>City & State (e.g. Miami, FL)</label>
+      <input type="text" id="city" required />
+      <label>Select Your Session</label>
+      <select id="service" required>
+        <option value="">Choose your treatment...</option>
+        <option value="150">Swedish Relaxation Massage — $150</option>
+        <option value="170">Deep Tissue Therapy — $170</option>
+        <option value="180">Hot Stone Massage — $180</option>
+        <option value="180">Prenatal Massage — $160</option>
+        <option value="165">Nuru Massage — $165</option>
+        <option value="170">Sports Recovery Massage — $170</option>
+        <option value="160">Lymphatic Drainage — $160</option>
+        <option value="175">Thai Yoga Massage — $175</option>
+        <option value="130">Foot & Hand Reflexology — $130</option>
+      </select>
+      <label>Preferred Date</label>
+      <input type="date" id="date" required />
+      <label>Preferred Time</label>
+      <input type="time" id="time" required />
+      <label>Full Home Address</label>
+      <input type="text" id="address" required />
+      <label>Health Notes (optional)</label>
+      <textarea id="notes" rows="3" placeholder="Pregnancy, injuries, allergies, preferences..."></textarea>
+      <p style="text-align:center; margin:3rem 0;">
+        Deposit Required: <span id="deposit-amount">$0</span>
+      </p>
+      <button type="submit">Send Booking Request</button>
+    </form>
+  </section>
+
+
+  <footer>
+    <h2>Contact Katrina</h2>
+    <div class="contact-details text-lg">
+      <p><strong>Phone & WhatsApp:</strong> <a href="tel:+1234567890">(123) 456-7890</a></p>
+      <p><strong>Email:</strong> katrina@wellness.com</p>
+      <p>Licensed • Insured • 10+ Years Experience • Nationwide In-Home Service</p>
+    </div>
+    <p class="mt-8 text-gray-500">© 2025 Katrina Wellness • All rights reserved</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const select = document.getElementById('service');
+      const depositSpan = document.getElementById('deposit-amount');
+
+      select.addEventListener('change', () => {
+        const price = parseInt(select.value) || 0;
+        const deposit = price ? Math.round(price * 0.3) : 0;
+        depositSpan.textContent = `$${deposit}`;
+      });
+    });
+
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const price = document.getElementById('service').value;
+      const deposit = price ? Math.round(price * 0.3) : 0;
+
+      const data = {
+        Name: document.getElementById('name').value,
+        Email: document.getElementById('email').value,
+        Phone: document.getElementById('phone').value,
+        City: document.getElementById('city').value,
+        Service: document.getElementById('service').selectedOptions[0].text,
+        Date: document.getElementById('date').value,
+        Time: document.getElementById('time').value,
+        Address: document.getElementById('address').value,
+        Notes: document.getElementById('notes').value || 'None',
+        'Deposit Required': `$${deposit} (30%)`
+      };
+
+      const subject = `New Booking • ${data.Name} • ${data.Service}`;
+      const body = Object.entries(data).map(([k,v]) => `${k}: ${v}`).join('\n\n');
+
+      // CHANGE THIS TO YOUR REAL EMAIL
+      const yourEmail = "reflexologybykatrina@outlook.com";
+      location.href = `mailto:${yourEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      alert('Thank you! Your booking request has been sent. Katrina will confirm and send payment details shortly.');
+      this.reset();
+      document.getElementById('deposit-amount').textContent = '$0';
+    });
+  </script>
+</body>
+</html>
