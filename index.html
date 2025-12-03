@@ -163,7 +163,7 @@
 
   <header>
     <h1>Katrina</h1>
-    <p>Licensed Massage Therapist • In-Home Wellness Sessions Nationwide</p>
+    <p>Licensed Massage Therapist • In-Home Wellness Sessions </p>
     <p>Professional therapeutic massage & reflexology in the comfort and privacy of your home.</p>
   </header>
 
@@ -301,11 +301,13 @@
       });
     });
 
+    
     document.getElementById('bookingForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const price = document.getElementById('service').value;
       const deposit = price ? Math.round(price * 0.3) : 0;
-
+function sendBookingEmail(event) {
+  event.preventDefault();
       const data = {
         Name: document.getElementById('name').value,
         Email: document.getElementById('email').value,
@@ -335,3 +337,4 @@
 </body>
 
 </html>
+
